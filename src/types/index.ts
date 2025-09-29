@@ -11,6 +11,8 @@ export interface Activity {
   emoji: string;
   title: string;
   description: string;
+  costPerAdult?: string;
+  costPerChild?: string;
 }
 
 export interface FormErrors {

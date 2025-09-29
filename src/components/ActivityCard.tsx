@@ -24,9 +24,30 @@ export default function ActivityCard({ activity, index }: ActivityCardProps) {
           <h3 className="text-lg font-bold text-gray-900 mb-2">
             {activity.title}
           </h3>
-          <p className="text-gray-600 text-sm leading-relaxed">
+          <p className="text-gray-600 text-sm leading-relaxed mb-3">
             {activity.description}
           </p>
+
+          {/* Cost Information */}
+          {(activity.costPerAdult || activity.costPerChild) && (
+            <div className="flex items-center space-x-4 text-sm">
+              <div className="flex items-center space-x-2">
+                <span className="text-gray-500">💰</span>
+                <div className="flex space-x-3">
+                  {activity.costPerAdult && (
+                    <span className="bg-primary-100 text-primary-800 px-2 py-1 rounded-full text-xs font-medium">
+                      Adult: {activity.costPerAdult}
+                    </span>
+                  )}
+                  {activity.costPerChild && (
+                    <span className="bg-secondary-100 text-secondary-800 px-2 py-1 rounded-full text-xs font-medium">
+                      Child: {activity.costPerChild}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
