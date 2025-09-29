@@ -5,16 +5,36 @@ interface ActivityResultsProps {
   activities: Activity[];
   isLoading: boolean;
   hasSearched: boolean;
+  error?: string | null;
 }
 
-export default function ActivityResults({ activities, isLoading, hasSearched }: ActivityResultsProps) {
+export default function ActivityResults({ activities, isLoading, hasSearched, error }: ActivityResultsProps) {
   // Loading state
   if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-8">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-500 mb-4"></div>
         <p className="text-gray-600 text-center">
-          Searching for amazing activities in your area...
+          Searching for amazing activities with Claude AI...
+        </p>
+        <p className="text-sm text-gray-500 mt-2">
+          This may take a few moments while we find the perfect activities for your family
+        </p>
+      </div>
+    );
+  }
+
+  // Error state
+  if (error) {
+    return (
+      <div className="flex flex-col items-center justify-center py-8 text-center">
+        <div className="text-6xl mb-4">⚠️</div>
+        <h3 className="text-lg font-semibold text-gray-800 mb-2">Oops! Something went wrong</h3>
+        <p className="text-gray-600 max-w-md mx-auto mb-4">
+          {error}
+        </p>
+        <p className="text-sm text-gray-500">
+          Please try again with different search criteria or check your internet connection.
         </p>
       </div>
     );

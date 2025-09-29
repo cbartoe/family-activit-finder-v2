@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ActivityFormData, Activity } from './types';
-import { mockActivities } from './data/mockActivities';
+import { apiService } from './services/apiService';
 import ActivityForm from './components/ActivityForm';
 import ActivityResults from './components/ActivityResults';
 
@@ -8,17 +8,25 @@ function App() {
   const [activities, setActivities] = useState<Activity[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleFormSubmit = async (formData: ActivityFormData) => {
     setIsLoading(true);
     setHasSearched(true);
+    setError(null);
 
-    // Simulate API call delay
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // For now, return all mock activities
-    setActivities(mockActivities);
-    setIsLoading(false);
+    try {
+      console.log('🚀 Submitting form data:', formData);
+      const newActivities = await apiService.getActivityRecommendations(formData);
+      setActivities(newActivities);
+      console.log('✅ Successfully received activities:', newActivities.length);
+    } catch (err) {
+      console.error('❌ Error getting activities:', err);
+      setError(err instanceof Error ? err.message : 'An unexpected error occurred');
+      setActivities([]);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -55,6 +63,7 @@ function App() {
                 activities={activities}
                 isLoading={isLoading}
                 hasSearched={hasSearched}
+                error={error}
               />
             </div>
           </div>
